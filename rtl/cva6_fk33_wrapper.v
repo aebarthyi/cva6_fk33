@@ -1,10 +1,10 @@
-// Plain-Verilog wrapper around cva6_acorn_core. Required because Vivado IP
+// Plain-Verilog wrapper around cva6_fk33_core. Required because Vivado IP
 // Integrator's `create_bd_cell -type module -reference` rejects SystemVerilog
-// as the top file of an RTL reference. The inner cva6_acorn_core (SV) does
+// as the top file of an RTL reference. The inner cva6_fk33_core (SV) does
 // all the actual work; this file just declares the port interface and
 // forwards everything.
 
-module cva6_acorn_wrapper #(
+module cva6_fk33_wrapper #(
     parameter AXI_ADDR_WIDTH = 64,
     parameter AXI_DATA_WIDTH = 64,
     parameter AXI_ID_WIDTH   = 4,
@@ -59,7 +59,7 @@ module cva6_acorn_wrapper #(
     output wire                       m_axi_rready
 );
 
-    cva6_acorn_core #(
+    cva6_fk33_core #(
         .AxiAddrWidth ( AXI_ADDR_WIDTH ),
         .AxiDataWidth ( AXI_DATA_WIDTH ),
         .AxiIdWidth   ( AXI_ID_WIDTH   ),

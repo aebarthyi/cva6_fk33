@@ -1,4 +1,4 @@
-# cva6_acorn
+# cva6_fk33
 
 CVA6 RISC-V softcore on an SQRL Forest Kitten 33 (FK33, Virtex UltraScale+
 VU33P + HBM) FPGA, driven from the host PC over PCIe via Xilinx XDMA. The
@@ -6,9 +6,6 @@ bitstream mirrors the QEMU `virt` device map, so a single baremetal RV64 ELF
 runs unmodified on both the card and `qemu-system-riscv64 -machine virt`.
 Long-term goal: a host scheduler that routes each RISC-V job to the FPGA or to
 QEMU and can migrate jobs between them.
-
-> Earlier bring-up targeted the SQRL/RHS Acorn (xc7a200t); see git history for
-> that variant. The active board is FK33 (branch `forest_kitten_33`).
 
 ## Status
 
@@ -46,9 +43,11 @@ A loadable ELF's entry must be `0x80000000` (the bootrom's hardcoded target).
 ## Commands
 
 Prereqs: Vivado 2022+ on PATH; for card steps, the FK33 in a PCIe slot and the
-XDMA kernel module + `dma_to_device`/`dma_from_device` installed (see
-[third_party/vivado_acorn/README.md](third_party/vivado_acorn/README.md) for
-driver install and the post-program reboot procedure).
+XDMA kernel module + `dma_to_device`/`dma_from_device` installed (build both
+from [Xilinx/dma_ip_drivers](https://github.com/Xilinx/dma_ip_drivers) —
+`XDMA/linux-kernel/xdma` for the module, `XDMA/linux-kernel/tools` for the
+utilities). After `make program`, reboot the host so the PCIe link re-trains
+and XDMA enumerates.
 
 > Firmware/QEMU steps run anywhere. **Card** steps (`run_baremetal.sh`,
 > `run_elf --fpga`, `debug_fk33.sh`) must run on the host PC with the FK33
@@ -162,8 +161,8 @@ Default backend is `--fpga`. Exit: `0` PASS, `1` guest FAIL, `2` host-side error
 
 ```
 rtl/                          Project RTL
-  cva6_acorn_wrapper.v        Plain-Verilog BD wrapper (IPI rejects SV tops)
-  cva6_acorn_core.sv          Inner CVA6 + atomics adapter + FIXED→INCR remap
+  cva6_fk33_wrapper.v         Plain-Verilog BD wrapper (IPI rejects SV tops)
+  cva6_fk33_core.sv           Inner CVA6 + atomics adapter + FIXED→INCR remap
   axi_bram_init.v             4 KB AXI BRAM, $readmemh-initialised bootrom
   axi_uart16550.v             NS16550 UART, headless TX-capture variant
   axi_sifive_test.v           SiFive test finisher (PASS/FAIL exit)
@@ -183,18 +182,15 @@ scripts/
   debug_fk33.sh               Per-slave substrate diagnostic
 third_party/
   cva6/                       openhwgroup/cva6 submodule (incl. pulp axi_riscv_atomics)
-  vivado_acorn/               sifferman/vivado_acorn submodule — board tooling,
-                              XDMA driver install instructions, xdma_helpers.sh
+  SQRL_FK33/                  FK33 board files (XDC, Vivado board definition)
 ```
 
 ## Third-party references
 
 - [`third_party/cva6`](third_party/cva6) — CVA6
   ([openhwgroup/cva6](https://github.com/openhwgroup/cva6)) as a git submodule.
-- [`third_party/vivado_acorn`](third_party/vivado_acorn) — Acorn board
-  ([sifferman/vivado_acorn](https://github.com/sifferman/vivado_acorn))
-  reference designs and tooling. **Refer to its README for XDMA kernel-driver
-  install, the post-program reboot requirement, and FPGA programming
-  options.** [`xdma_helpers.sh`](third_party/vivado_acorn/xdma_helpers.sh)
-  also has handy bash helpers (`xdma_h2c_file`, `xdma_c2h_int32`, etc.) that
-  work with the same `/dev/xdma0_*` device this project exposes.
+- [`third_party/SQRL_FK33`](third_party/SQRL_FK33) — FK33 board files and
+  example constraints as a git submodule.
+- [Xilinx/dma_ip_drivers](https://github.com/Xilinx/dma_ip_drivers) — XDMA
+  kernel module and the `dma_to_device`/`dma_from_device` utilities used by
+  the card-side tooling.

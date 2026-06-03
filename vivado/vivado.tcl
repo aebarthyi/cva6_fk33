@@ -8,10 +8,9 @@ set part_name    [lindex $argv 2]
 set dram_size    [lindex $argv 3]
 set bd_tcl       [lindex $argv 4]
 set cva6_dir     [lindex $argv 5]
-set mig_prj      [lindex $argv 6]
-set target_cfg   [lindex $argv 7]
-set xdc_file     [lindex $argv 8]
-set cpu_freq_mhz [lindex $argv 9]
+set target_cfg   [lindex $argv 6]
+set xdc_file     [lindex $argv 7]
+set cpu_freq_mhz [lindex $argv 8]
 
 create_project $variant $bd_name/ -part $part_name
 
@@ -100,8 +99,8 @@ set_property -dict {file_type {Verilog Header} is_global_include 1} \
 
 # Project-local RTL (wrapper, bootrom, UART/finisher, ctrl) --------------------
 add_files -norecurse [list \
-    "../rtl/cva6_acorn_wrapper.v" \
-    "../rtl/cva6_acorn_core.sv" \
+    "../rtl/cva6_fk33_wrapper.v" \
+    "../rtl/cva6_fk33_core.sv" \
     "../rtl/axi_bram_init.v" \
     "../rtl/axi_uart16550.v" \
     "../rtl/axi_sifive_test.v" \

@@ -1,4 +1,4 @@
-// CVA6 wrapper for the Acorn block design.
+// CVA6 wrapper for the FK33 block design.
 //
 // Exposes a plain-Verilog AXI4 master so Vivado IP Integrator can connect it
 // to the SmartConnect without seeing any SystemVerilog struct types.
@@ -6,10 +6,10 @@
 `include "axi/assign.svh"
 `include "axi/typedef.svh"
 
-// Inner SystemVerilog module. The plain-Verilog cva6_acorn_wrapper.v
+// Inner SystemVerilog module. The plain-Verilog cva6_fk33_wrapper.v
 // instantiates this one — that indirection is required because Vivado IP
 // Integrator's `create_bd_cell -type module -reference` rejects .sv top files.
-module cva6_acorn_core
+module cva6_fk33_core
   import ariane_pkg::*;
 #(
     // Pulled in from the FPGA config package. Override at instantiation if

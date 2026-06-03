@@ -16,7 +16,7 @@
 #include "bsp.h"
 
 // Atomics (lr/sc, amo*) require the axi_riscv_atomics adapter in the RTL (in
-// cva6_acorn_core.sv, with the FIXED->INCR burst remap). That adapter is now in
+// cva6_fk33_core.sv, with the FIXED->INCR burst remap). That adapter is now in
 // the default bitstream and AMOs are verified working on HW, so the atomics
 // section runs by DEFAULT. (QEMU virt supports atomics too, so the default build
 // also passes there.) On a legacy bitstream WITHOUT the adapter CVA6's AMOs hang

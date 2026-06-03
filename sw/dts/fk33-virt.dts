@@ -15,7 +15,7 @@
     #address-cells = <2>;
     #size-cells = <2>;
     compatible = "tcl,fk33-virt", "riscv-virtio";
-    model = "cva6_acorn FK33 (virt-compatible)";
+    model = "cva6_fk33 (virt-compatible)";
 
     chosen {
         stdout-path = "/soc/serial@10000000";

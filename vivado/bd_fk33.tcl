@@ -171,7 +171,7 @@ connect_bd_net [get_bd_pins xdma_0/axi_aresetn]  [get_bd_pins cpu_rstgen/ext_res
 # CVA6 wrapper
 ##############
 
-create_bd_cell -type module -reference cva6_acorn_wrapper cva6_0
+create_bd_cell -type module -reference cva6_fk33_wrapper cva6_0
 connect_bd_net [get_bd_pins clk_wiz_0/clk_out2] [get_bd_pins cva6_0/clk]
 
 # CVA6 master → axi_aclk SmartConnect
@@ -187,7 +187,7 @@ connect_bd_net [get_bd_pins xdma_0/axi_aresetn]            [get_bd_pins cva6_axi
 # clk_out2/CPU domain). Captures the AMO's injected read address + the rdata/
 # rresp it gets back, and the writeback's bresp. Used to diagnose the FIXED-burst
 # AMO bug (amo*.d read a constant 0xdec0dee3 with RRESP=OKAY); fixed by the
-# FIXED->INCR remap in cva6_acorn_core.sv, verified 2026-06-02. Left in (gated
+# FIXED->INCR remap in cva6_fk33_core.sv, verified 2026-06-02. Left in (gated
 # off) for future AMO debugging. Set enable_amo_ila to 1 to re-instrument.
 # Trigger in the HW manager on SLOT_0_AXI ARVALID (or ARADDR == cell addr).
 ##############
