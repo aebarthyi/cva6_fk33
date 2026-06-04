@@ -37,7 +37,9 @@ DTC        ?= dtc
 .PHONY: all clean qemu-run
 all: bootrom/bootrom.memh bootrom/bootrom.dump hello/hello.bin hello/hello.dump \
      examples/hello/hello.bin examples/hello/hello.dump \
-     examples/arith/arith.bin examples/arith/arith.dump dts/fk33-virt.dtb
+     examples/arith/arith.bin examples/arith/arith.dump \
+     examples/fib/fib.elf examples/memtest/memtest.elf examples/sort/sort.elf \
+     dts/fk33-virt.dtb
 
 # Device tree blob the host loads to 0x88000000 (passed in a1) on the card.
 dts/fk33-virt.dtb: dts/fk33-virt.dts
@@ -65,6 +67,16 @@ qemu-run-arith: examples/arith/arith.elf
 examples/atomic_probe/atomic_probe.elf: examples/atomic_probe/main.c $(BSP_SRCS) $(BSP_LD)
 	$(CC) $(CFLAGS) $(BSP_CFLAGS) $(LDFLAGS) -T $(BSP_LD) -o $@ examples/atomic_probe/main.c $(BSP_SRCS)
 
+# Sanity kernels for the dispatcher flow (recursion/stack, DRAM window, heapsort).
+examples/fib/fib.elf: examples/fib/main.c $(BSP_SRCS) $(BSP_LD)
+	$(CC) $(CFLAGS) $(BSP_CFLAGS) $(LDFLAGS) -T $(BSP_LD) -o $@ examples/fib/main.c $(BSP_SRCS)
+
+examples/memtest/memtest.elf: examples/memtest/main.c $(BSP_SRCS) $(BSP_LD)
+	$(CC) $(CFLAGS) $(BSP_CFLAGS) $(LDFLAGS) -T $(BSP_LD) -o $@ examples/memtest/main.c $(BSP_SRCS)
+
+examples/sort/sort.elf: examples/sort/main.c $(BSP_SRCS) $(BSP_LD)
+	$(CC) $(CFLAGS) $(BSP_CFLAGS) $(LDFLAGS) -T $(BSP_LD) -o $@ examples/sort/main.c $(BSP_SRCS)
+
 qemu-run-atomic: examples/atomic_probe/atomic_probe.elf
 	$(QEMU) -machine virt -bios none -nographic -kernel $<
 
@@ -91,4 +103,5 @@ clean:
 	rm -f hello/hello.elf hello/hello.bin hello/hello.dump
 	rm -f examples/hello/hello.elf examples/hello/hello.bin examples/hello/hello.dump
 	rm -f examples/arith/arith.elf examples/arith/arith.bin examples/arith/arith.dump
+	rm -f examples/fib/fib.elf examples/memtest/memtest.elf examples/sort/sort.elf
 	rm -f dts/fk33-virt.dtb
